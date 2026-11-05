@@ -2,6 +2,11 @@
 Changelog for package omni_base_controller_configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Cadmium migration
+* Contributors: matteovillani
+
 2.18.1 (2026-10-14)
 -------------------
 * Revert back to Node action for relay_field

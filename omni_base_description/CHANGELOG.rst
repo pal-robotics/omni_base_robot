@@ -2,6 +2,11 @@
 Changelog for package omni_base_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Cadmium migration
+* Contributors: matteovillani
+
 2.18.1 (2026-10-14)
 -------------------
 
