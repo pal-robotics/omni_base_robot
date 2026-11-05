@@ -20,10 +20,10 @@ from controller_manager.launch_utils import generate_load_controller_launch_desc
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import PushRosNamespace
-from launch_pal.robot_arguments import CommonArgs
 from launch_pal.arg_utils import LaunchArgumentsBase
 from launch_pal.include_utils import include_scoped_launch_py_description
+from launch_pal.robot_arguments import CommonArgs
+from launch_ros.actions import PushRosNamespace
 
 
 @dataclass(frozen=True)

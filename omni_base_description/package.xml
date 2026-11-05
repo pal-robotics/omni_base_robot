@@ -21,7 +21,8 @@
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>launch_pal</exec_depend>
   <exec_depend>rviz2</exec_depend>
-  <exec_depend>gazebo_planar_move_plugin</exec_depend>
+
+  <exec_depend condition="$ROS_DISTRO == humble">gazebo_planar_move_plugin</exec_depend>
   <exec_depend>joint_state_publisher_gui</exec_depend>
   <exec_depend>launch_param_builder</exec_depend>
   <exec_depend>pal_urdf_utils</exec_depend>
