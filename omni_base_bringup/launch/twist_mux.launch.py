@@ -51,11 +51,16 @@ def declare_actions(
 ):
     pkg_dir = get_package_share_directory('omni_base_bringup')
 
+    if os.environ.get('ROS_DISTRO') == 'humble':
+        cmd_vel_out = 'mobile_base_controller/cmd_vel_unstamped'
+    else:
+        cmd_vel_out = 'mobile_base_controller/cmd_vel'
+
     twist_mux = include_scoped_launch_py_description(
         'twist_mux', ['launch', 'twist_mux_launch.py'],
         namespace=LaunchConfiguration('namespace'),
         launch_arguments={
-            'cmd_vel_out': 'mobile_base_controller/cmd_vel_unstamped',
+            'cmd_vel_out': cmd_vel_out,
             'config_locks': os.path.join(pkg_dir, 'config', 'twist_mux', 'twist_mux_locks.yaml'),
             'config_topics': os.path.join(pkg_dir, 'config', 'twist_mux', 'twist_mux_topics.yaml'),
             'config_joy': os.path.join(pkg_dir, 'config', 'twist_mux', 'joystick.yaml'),
