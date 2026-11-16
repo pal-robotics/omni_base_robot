@@ -2,6 +2,20 @@
 Changelog for package omni_base_bringup
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix twist_mux topics
+  In humble, we had a custom twist_mux that could publish unstamped
+  Twists, and then had a topic called
+  mobile_base_controller/cmd_vel_unstamped that consumed unstamped
+  Twists, with a relay to stamp and forward them to cmd_vel.
+  In lyrical, we're using upstream twist_mux which
+  publishes TwistStampeds, so this other topic isn't needed.
+  This change updates the topics that the twist_mux publishes on, and under
+  what conditions the relay that handles the cmd_vel_unstamped is brought
+  up under, so that the mobile base works in both cadmium and alum.
+* Contributors: Andrew Hoelscher
+
 2.18.2 (2026-11-05)
 -------------------
 * Cadmium migration
