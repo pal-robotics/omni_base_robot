@@ -52,36 +52,38 @@ def declare_actions(
 ):
     pkg_share_folder = get_package_share_directory('omni_base_controller_configuration')
 
-    # Temporary Fix when using rolling version of ros2 control
-    twist_relay = Node(
-        package='topic_tools',
-        executable='relay_field',
-        arguments=[
-            # prepend namespace to each topic:
-            PathJoinSubstitution([
-                LaunchConfiguration('namespace'), 'mobile_base_controller', 'cmd_vel'
-            ]),
-            PathJoinSubstitution([
-                LaunchConfiguration('namespace'), 'mobile_base_controller', 'cmd_vel_unstamped'
-            ]),
-            'geometry_msgs/Twist',
-            '{linear: m.twist.linear, angular: m.twist.angular}'
-        ],
-        name='twist_relay',
-        respawn=True,
-        condition=IfCondition(
-            PythonExpression(
-                [
-                    "'",
-                    LaunchConfiguration('is_public_sim'),
-                    "' != 'True' and '",
-                    LaunchConfiguration('use_sim_time'),
-                    "' == 'True'"
-                ]
+    if os.environ.get('ROS_DISTRO') == 'humble':
+        # Temporary fix when using rolling version of ros2 control
+        twist_relay = Node(
+            package='topic_tools',
+            executable='relay_field',
+            arguments=[
+                # prepend namespace to each topic:
+                PathJoinSubstitution([
+                    LaunchConfiguration('namespace'), 'mobile_base_controller', 'cmd_vel'
+                ]),
+                PathJoinSubstitution([
+                    LaunchConfiguration('namespace'), 'mobile_base_controller',
+                    'cmd_vel_unstamped'
+                ]),
+                'geometry_msgs/Twist',
+                '{linear: m.twist.linear, angular: m.twist.angular}'
+            ],
+            name='twist_relay',
+            respawn=True,
+            condition=IfCondition(
+                PythonExpression(
+                    [
+                        "'",
+                        LaunchConfiguration('is_public_sim'),
+                        "' != 'True' and '",
+                        LaunchConfiguration('use_sim_time'),
+                        "' == 'True'"
+                    ]
+                )
             )
         )
-    )
-    launch_description.add_action(twist_relay)
+        launch_description.add_action(twist_relay)
 
     # Base controller
     base_controller = GroupAction(
