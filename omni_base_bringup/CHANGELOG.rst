@@ -2,8 +2,8 @@
 Changelog for package omni_base_bringup
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.18.3 (2026-11-16)
+-------------------
 * Fix twist_mux topics
   In humble, we had a custom twist_mux that could publish unstamped
   Twists, and then had a topic called
