@@ -14,7 +14,7 @@
   See the License for the specific language governing permissions and
   limitations under the License.
  -->
-<robot xmlns:xacro="http://ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema">
+<robot xmlns:xacro="http://ros.org/wiki/xacro" xmlns:gz="http://gazebosim.org/schema" xmlns:ignition="http://ignitionrobotics.org/schema">
 
   <!-- MACRO DEFINITION -->
   <xacro:macro name="wheel_gazebo" params="side">
@@ -59,18 +59,18 @@
                 A slip value of 0 is infinitely viscous. -->
 
                 <mu>0.80</mu>
-                <mu2>0.30</mu2>
+                <mu2>0.1</mu2>
                 <xacro:if value="${side == 'front_left'}">
-                  <fdir1 gz:expressed_in="base_footprint">1 -1 0</fdir1>
+                  <fdir1 gz:expressed_in="base_footprint" ignition:expressed_in="base_footprint">1 -1 0</fdir1>
                 </xacro:if>
                 <xacro:if value="${side == 'rear_left'}">
-                  <fdir1 gz:expressed_in="base_footprint">1 1 0</fdir1>
+                  <fdir1 gz:expressed_in="base_footprint" ignition:expressed_in="base_footprint">1 1 0</fdir1>
                 </xacro:if>
                 <xacro:if value="${side == 'front_right'}">
-                  <fdir1 gz:expressed_in="base_footprint">1 1 0</fdir1>
+                  <fdir1 gz:expressed_in="base_footprint" ignition:expressed_in="base_footprint">1 1 0</fdir1>
                 </xacro:if>
                 <xacro:if value="${side == 'rear_right'}">
-                  <fdir1 gz:expressed_in="base_footprint">1 -1 0</fdir1>
+                  <fdir1 gz:expressed_in="base_footprint" ignition:expressed_in="base_footprint">1 -1 0</fdir1>
                 </xacro:if>
               </ode>
             </friction>
