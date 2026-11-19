@@ -2,6 +2,18 @@
 Changelog for package omni_base_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix namespacing across ignition and gz
+* Update mu2 value so the base can move in +/- y
+  With such a high friction value, the base can't move horizontally. This
+  works for both lyrical and humble, in both new and old gazebo.
+  This value was first increased in
+  c46d90e3820026b6f8b511c624f48fc846ee559e, but there's no explanation for
+  why this was done. Irrespective, with the higher friction, the tiago pro
+  won't drive horizontally with its omni base.
+* Contributors: Andrew Hoelscher
+
 2.18.3 (2026-11-16)
 -------------------
 
