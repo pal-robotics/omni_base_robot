@@ -67,7 +67,8 @@ def declare_actions(
                     'cmd_vel_unstamped'
                 ]),
                 'geometry_msgs/Twist',
-                '{linear: m.twist.linear, angular: m.twist.angular}'
+                '{linear: m.twist.linear, angular: m.twist.angular}',
+                '--qos-reliability', 'reliable',
             ],
             name='twist_relay',
             respawn=True,
