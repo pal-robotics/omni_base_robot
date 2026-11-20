@@ -2,6 +2,11 @@
 Changelog for package omni_base_controller_configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Add qos-reliability parameter to mobile_base_controller launch file when starting twist_relay
+* Contributors: Aina
+
 2.18.4 (2026-11-19)
 -------------------
 
