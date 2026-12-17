@@ -2,8 +2,8 @@
 Changelog for package omni_base_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.18.6 (2026-12-17)
+-------------------
 * add plugin for public sim in new gazebo for odometry and cmd topic instead of the (internal) omni_drive_controller
 * Contributors: francescodorazio
 
